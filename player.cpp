@@ -1987,10 +1987,10 @@ struct Bot {
         switch(std::count(terrain.begin(),terrain.end(),C_PIT)) {
             case 424: return 1; // twinlakes
             case 344: return 1; // yinyang
-            case 256: return 7; // stonecircle
-            case 416: return 4; // skybridge
-            case 220: return 0; // ruins
-            case 312: return 0; // icefloes
+            case 256: return 5; // stonecircle
+            case 416: return 3; // skybridge
+            case 220: return 2; // ruins
+            case 312: return 3; // icefloes
             default: return 0;
         }
     }
@@ -2001,12 +2001,12 @@ struct Bot {
     int chooseProfile(const GameInfo& game) const {
         const auto& tiles=game.M().c;
         switch(std::count(tiles.begin(),tiles.end(),C_PIT)) {
-            case 424: return 4; // twinlakes
-            case 344: return 4; // yinyang
-            case 256: return 3; // stonecircle
-            case 416: return 2; // skybridge
-            case 220: return 5; // ruins
-            case 312: return 0; // icefloes
+            case 424: return 1; // twinlakes
+            case 344: return 1; // yinyang
+            case 256: return 5; // stonecircle
+            case 416: return 3; // skybridge
+            case 220: return 2; // ruins
+            case 312: return 3; // icefloes
             default: return 0;
         }
     }
@@ -2635,6 +2635,45 @@ struct Bot {
                           {double(guide.ax),double(guide.ay)},int(guide.act)};
         if(!blocked(primary)) consider(primary,750.0);
         Action a=command(chosen.walk,chosen.type,chosen.aim);
+        // ---- V8 boost: lethal melee on a locked opponent (trial-confirmed) ----
+        if(ready && target && chosen.type!=A_MELEE) {
+            const Player& foe=now.p[them];
+            bool locked=(foe.st==S_STUN || foe.st==S_SLASHED || foe.st==S_KICKED ||
+                         foe.st==S_THROWN || foe.st==S_SLASH || foe.st==S_KICK ||
+                         foe.st==S_THROW);
+            if(locked && gap<gi->cfg.slash_reach*1.25 && !dart_flying(now.d[them].st) &&
+               !dart_flying(now.d[us].st)) {
+                Candidate c{{},delta,A_MELEE};
+                double v=trial(worlds[0],c,0,12);
+                if(v>best+12) { chosen=c; a=command(chosen.walk,chosen.type,chosen.aim); }
+            }
+        }
+        // ---- V8 boost: press an opponent channelling recall ----
+        if(ready && target && chosen.type!=A_MELEE &&
+           now.p[them].st==S_RECALL && gap<5200 && !dart_flying(now.d[them].st)) {
+            if(gap<gi->cfg.slash_reach*1.15) {
+                Candidate c{{},delta,A_MELEE};
+                double v=trial(worlds[0],c,0,12);
+                if(v>best+12) { chosen=c; a=command(chosen.walk,chosen.type,chosen.aim); }
+            } else {
+                Candidate c{delta,{},A_NONE};
+                double v=trial(worlds[0],c,0,12);
+                if(v>best+15) { chosen=c; a=command(chosen.walk,chosen.type,chosen.aim); }
+            }
+        }
+        // ---- V8 boost: intercept the enemy dart when it lies on the ground ----
+        if(ready && target && now.d[them].st==D_GROUND && !dart_flying(now.d[us].st) &&
+           o.my_dart().st==D_HAND && gap>gi->cfg.slash_reach*0.9) {
+            V ed=xy(now.d[them])-here;
+            double edist=ed.length();
+            double ewalk=(gap-1400)/gi->cfg.run_v, mywalk=(edist-1100)/gi->cfg.run_v;
+            if(ewalk>mywalk+1.2 && edist<9000) {
+                Candidate c{ed,{},A_NONE};
+                double v=trial(worlds[0],c,0,12);
+                if(v>best+15) { chosen=c; a=command(chosen.walk,chosen.type,chosen.aim); }
+            }
+        }
+        
         if(p.st==S_RECALL && (a.mx || a.my || (a.act!=A_NONE && a.act!=A_RECALL)))
             retryRecallAt=tick+int(gi->cfg.delay)+3;
         past[tick%64].action=a;
