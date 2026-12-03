@@ -1,0 +1,58 @@
+{
+  "engine": "dartfu-v3",
+  "source_files": {
+    "v4": "baselines/v4.cpp",
+    "v5": "player.cpp"
+  },
+  "sha256_lf": {
+    "v4": "c01067d4bac62f83953732f7652b03da309e0be6d0898430286dc29d3582aa5d",
+    "v5": "1f2949fc6c3ab24685394bdf3eaff2a5861fbc7778d8ad346c591c42d2c5fe30"
+  },
+  "opponents": [
+    "team",
+    "solo",
+    "fable",
+    "sol",
+    "strong"
+  ],
+  "maps": [
+    "twinlakes",
+    "yinyang",
+    "stonecircle",
+    "skybridge",
+    "ruins",
+    "icefloes"
+  ],
+  "development_seeds": [
+    2111,
+    2131,
+    2179,
+    2221,
+    2281,
+    2311
+  ],
+  "holdout_seeds": [
+    2401,
+    2411,
+    2437,
+    2473,
+    2503,
+    2531,
+    2557,
+    2591
+  ],
+  "opponent_sources": {
+    "strong": "kit/sparring/strong.cpp",
+    "team": "official/boomerang-team/bots/gpt-6.2-astra/player.cpp",
+    "solo": "official/boomerang/bots/gpt-6.2-astra/player.cpp",
+    "fable": "official/boomerang/bots/claude-fable-5.2/player.cpp",
+    "sol": "official/boomerang/bots/gpt-6.2-sol/player.cpp"
+  },
+  "opponent_source_sha256_lf": {
+    "strong": "66ca2cb1069042c5e89b276842a92af6061754c263f2f5b32e92ee597d4255b6",
+    "team": "75ffdc1bc10431c026045a375ea6a9579947c8cfa8592a43706bdfe82e5d9294",
+    "solo": "005aaf2cd2c5648b2a5ff4d170342f11151fc343f30136701f04ee35122d4522",
+    "fable": "4e4ab5b24f7e6031c0b2162f72ef062c00b2b8793e759fb039258d237467cdb2",
+    "sol": "a4eeeac910a9b27c832b47bd46626bb992ed1ca3015e19eaa1dc9921591d8910"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "submission": {
+    "version_id": "v_e1b6905923c1",
+    "state": "active",
+    "source_bytes": 51685,
+    "source_sha256": "1f2949fc6c3ab24685394bdf3eaff2a5861fbc7778d8ad346c591c42d2c5fe30",
+    "preflight": {
+      "status": "pass",
+      "first_ms": 6.581,
+      "p50_ms": 0.9,
+      "p99_ms": 1.2,
+      "max_ms": 1.2,
+      "peak_rss_mb": 1.2,
+      "warnings": []
+    },
+    "activated_at": 1796304508
+  },
+  "leaderboard": {
+    "checked_at": "2026-12-03T21:30:39+08:00",
+    "total": 307,
+    "entries": [
+      {
+        "name": "折返线",
+        "bot_id": "b_7685a9b17c4e",
+        "version_id": "v_e1b6905923c1",
+        "rank": 229,
+        "rating": 79.9,
+        "games_played": 38,
+        "wins": 22,
+        "draws": 0,
+        "losses": 16,
+        "updated_at": 1796304627
+      },
+      {
+        "name": "Astra（团队终版）",
+        "bot_id": "ai:ep11:astra-t",
+        "version_id": "v:official:astra-t",
+        "rank": 140,
+        "rating": 323.7,
+        "games_played": 4970,
+        "wins": 2434,
+        "draws": 168,
+        "losses": 2368,
+        "updated_at": 1796304627
+      },
+      {
+        "name": "Astra（海选版）",
+        "bot_id": "ai:ep11:astra",
+        "version_id": "v:official:astra",
+        "rank": 159,
+        "rating": 301.5,
+        "games_played": 4770,
+        "wins": 2111,
+        "draws": 196,
+        "losses": 2463,
+        "updated_at": 1796304627
+      }
+    ]
+  }
+}

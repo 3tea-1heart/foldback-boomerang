@@ -1,0 +1,8 @@
+.git/
+.env
+.env.*
+kit/
+official/
+runs/
+__pycache__/
+*.exe
