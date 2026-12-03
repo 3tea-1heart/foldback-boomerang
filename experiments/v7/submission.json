@@ -1,0 +1,15 @@
+{
+  "version_id": "v_460e91c58e5b",
+  "state": "active",
+  "bot_name": "极其八股极其防御稳稳找片稳稳封号基米氖龙吃白饭",
+  "source_sha256": "a183440ca3492b66662e958d7b9ffe2c52f7ad66907df4607766162e84f3acfc",
+  "preflight": {
+    "status": "pass",
+    "first_ms": 11.868,
+    "p50_ms": 1.6,
+    "p99_ms": 1.8,
+    "max_ms": 1.8,
+    "peak_rss_mb": 2.5,
+    "warnings": []
+  }
+}

@@ -2,7 +2,7 @@
   "engine": "dartfu-v3",
   "source_files": {
     "v5": "baselines/v5.cpp",
-    "v6": "player.cpp"
+    "v6": "baselines/v6.cpp"
   },
   "sha256_lf": {
     "v5": "1f2949fc6c3ab24685394bdf3eaff2a5861fbc7778d8ad346c591c42d2c5fe30",
