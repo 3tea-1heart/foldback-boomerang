@@ -1,0 +1,61 @@
+{
+  "engine": "dartfu-v3",
+  "source_files": {
+    "v5": "baselines/v5.cpp",
+    "v6": "player.cpp"
+  },
+  "sha256_lf": {
+    "v5": "1f2949fc6c3ab24685394bdf3eaff2a5861fbc7778d8ad346c591c42d2c5fe30",
+    "v6": "52773d45fe72ade158c371ca16a3800043f759815a61dbfb045f48a89e811dc9"
+  },
+  "opponents": [
+    "team",
+    "solo",
+    "carbon",
+    "strong",
+    "kimi",
+    "sol"
+  ],
+  "maps": [
+    "twinlakes",
+    "yinyang",
+    "stonecircle",
+    "skybridge",
+    "ruins",
+    "icefloes"
+  ],
+  "opponent_sources": {
+    "team": "official/boomerang-team/bots/gpt-6.2-astra/player.cpp",
+    "solo": "official/boomerang/bots/gpt-6.2-astra/player.cpp",
+    "carbon": "official/boomerang-team/bots/gemini-4-carbon/player.cpp",
+    "strong": "kit/sparring/strong.cpp",
+    "kimi": "official/boomerang-team/bots/kimi-k3.1-pro/player.cpp",
+    "sol": "official/boomerang/bots/gpt-6.2-sol/player.cpp"
+  },
+  "opponent_commit": "988f5b8718d7d1a9e56e7b54417e04721f5acdac",
+  "development_seeds": [
+    3001,
+    3011,
+    3049,
+    3083,
+    3109
+  ],
+  "selection_seeds": [
+    3203,
+    3221,
+    3253,
+    3271,
+    3301,
+    3331
+  ],
+  "holdout_seeds": [
+    3407,
+    3433,
+    3461,
+    3499,
+    3529,
+    3557,
+    3583,
+    3613
+  ]
+}

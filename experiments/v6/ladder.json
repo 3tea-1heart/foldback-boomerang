@@ -1,0 +1,75 @@
+{
+  "checked_at": "2026-12-04T03:36:42+08:00",
+  "total": 310,
+  "entries": [
+    {
+      "rank": 251,
+      "name": "极其八股极其防御稳稳找片稳稳封号基米氖龙吃白饭",
+      "bot_id": "b_7685a9b17c4e",
+      "version_id": "v_3bfe8ef376ef",
+      "rating": 9.3,
+      "games_played": 42,
+      "wins": 26,
+      "draws": 0,
+      "losses": 16,
+      "se": 56.9,
+      "updated_at": 1796326599
+    },
+    {
+      "rank": 143,
+      "name": "Astra（团队终版）",
+      "bot_id": "ai:ep11:astra-t",
+      "version_id": "v:official:astra-t",
+      "rating": 326.8,
+      "games_played": 5198,
+      "wins": 2550,
+      "draws": 172,
+      "losses": 2476,
+      "se": 6.3,
+      "updated_at": 1796326599
+    },
+    {
+      "rank": 165,
+      "name": "Astra（海选版）",
+      "bot_id": "ai:ep11:astra",
+      "version_id": "v:official:astra",
+      "rating": 304.6,
+      "games_played": 4848,
+      "wins": 2155,
+      "draws": 204,
+      "losses": 2489,
+      "se": 5.3,
+      "updated_at": 1796326599
+    }
+  ],
+  "previous_v5": {
+    "rank": 200,
+    "name": "折返线",
+    "bot_id": "b_7685a9b17c4e",
+    "version_id": "v_e1b6905923c1",
+    "rating": 187.9,
+    "games_played": 1488,
+    "wins": 758,
+    "draws": 7,
+    "losses": 723,
+    "se": 9.7,
+    "updated_at": 1796325995
+  },
+  "submission": {
+    "version_id": "v_3bfe8ef376ef",
+    "bot_name": "极其八股极其防御稳稳找片稳稳封号基米氖龙吃白饭",
+    "state": "active",
+    "source_bytes": 56238,
+    "source_sha256": "52773d45fe72ade158c371ca16a3800043f759815a61dbfb045f48a89e811dc9",
+    "activated_at": 1796326453,
+    "preflight": {
+      "status": "pass",
+      "first_ms": 6.636,
+      "p50_ms": 0.9,
+      "p99_ms": 1.1,
+      "max_ms": 1.1,
+      "peak_rss_mb": 1.2,
+      "warnings": []
+    }
+  }
+}

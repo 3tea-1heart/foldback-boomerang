@@ -476,6 +476,9 @@ struct Bot {
         auto pitCount=std::count(tiles.begin(),tiles.end(),C_PIT);
         scoreCover=(pitCount==344 || pitCount==416);
         requireConsensus=(pitCount==312);
+        keepBlade=(pitCount==256 || pitCount==344 || pitCount==424);
+        shortPickup=(pitCount!=312);
+        reserveBlade=(pitCount!=312);
         gi=&game; profile=chooseProfile(game); opening=selectOpening(game); us=game.seat; them=1-us;
         for(int i=0;i<16;++i) compass[i]={std::cos(i*0.392699081698724),std::sin(i*0.392699081698724)};
         const Map& m=game.M();
@@ -667,7 +670,11 @@ struct Bot {
             if(foeArmed && !p.cd && gap<3200) s-=60*near(gap,3200);
         }
         if(g.d[us].st==D_GROUND || g.d[us].st==D_RISE) s-=100+.016*dist(here,xy(g.d[us]));
-        if(armed) s+=profile==3 ? 155:65;
+        if(armed && keepBlade) {
+            s+=425;
+            if(g.in_grass(us) && !g.can_see(them,us)) s+=310;
+            if(!foeArmed && gap<4200) s+=240*near(gap,4200);
+        } else if(armed) s+=profile==3 ? 155:65;
         if(!armed && (foeArmed || earliestArmed<6) && g.can_see(them,us))
             s-=190*near(gap,4900);
         if(foeArmed && g.can_see(them,us) && gap<6000 && (p.st==S_DASH || p.st==S_RECALL))
@@ -772,6 +779,50 @@ struct Bot {
         return shots;
     }
 
+    // A recall occupies the current square. Compare the remaining channel time to
+    // the earliest a visible opponent can reach it or send a shot through it.
+    bool keepBlade=false, shortPickup=false, reserveBlade=false;
+    int retryRecallAt=0;
+    bool exposedRecall(const std::array<Game,3>& worlds) const {
+        const Game& g=worlds[0];
+        const Player& self=g.p[us];
+        const Player& rival=g.p[them];
+        V here=xy(self), origin=xy(rival);
+        int left=self.st==S_RECALL ? int(self.timer) : int(g.cf.recall_pre);
+        if(!ground(here,g.t+left+2)) return true;
+        for(int k=0;k<std::min(12,left+2);++k) {
+            for(const Sweep& arc:returns[k])
+                if(clearance(arc.begin-here,arc.end-here)<g.cf.body_r+g.cf.dart_r+160) return true;
+            for(const Sweep& shot:blind[k])
+                if(clearance(shot.begin-here,shot.end-here)<g.cf.body_r+g.cf.dart_r+100) return true;
+        }
+        // Forecast a known outbound dart as well as a returning one. It may be on
+        // its way even when the owner is unarmed and the return arc is still empty.
+        for(const Game& world:worlds) {
+            if(!dart_flying(world.d[them].st) && world.p[them].st!=S_THROW) continue;
+            Game projected=world;
+            for(int k=0;k<left+1 && !projected.over;++k) {
+                bool flying=dart_flying(projected.d[them].st);
+                V start=xy(projected.d[them]);
+                Action moves[2]{};
+                moves[us]=command({},A_RECALL);
+                moves[them]=command(velocity(projected.p[them]));
+                projected.step(moves);
+                if(!projected.p[us].alive) return true;
+                if(flying && dart_flying(projected.d[them].st) &&
+                   clearance(start-here,xy(projected.d[them])-here)<g.cf.body_r+g.cf.dart_r+130) return true;
+            }
+        }
+        if(sight<0 || tick-sight>24) return false;
+        double gap=dist(here,origin);
+        if(wall_between(*g.live,here.x,here.y,origin.x,origin.y)) return false;
+        double uncertainty=std::min(8,tick-sight)*g.cf.run_v;
+        double rush=(rival.cd<=left ? std::min<double>(g.cf.dash_t,left)*g.cf.dash_v : 0.);
+        if(gap<uncertainty+1300+std::max<double>(left*g.cf.run_v,rush)) return true;
+        if(earliestArmed>left) return false;
+        int freeFlight=std::max(0,left+2-earliestArmed-int(g.cf.throw_pre));
+        return gap<uncertainty+g.cf.body_r+std::min<double>(g.cf.range,freeFlight*g.cf.dart_v);
+    }
     bool readyForOpening(const Obs& o) const {
         const auto& e=o.p[them];
         if(!e.vis || o.d[them].st!=D_HAND || e.st==S_THROW) return false;
@@ -816,7 +867,21 @@ struct Bot {
         bool target=sight>=0 && tick-sight<35;
         bool ready=p.st==S_FREE || p.st==S_RECALL;
         std::vector<Candidate> choices;
-        choices.push_back({});
+        bool canRecall=o.my_dart().st==D_GROUND || p.st==S_RECALL;
+        bool unsafeRecall=canRecall && (tick<retryRecallAt || exposedRecall(worlds));
+        if(shortPickup && o.my_dart().st==D_GROUND && !unsafeRecall) {
+            V pickup=xy(o.my_dart());
+            double steps=std::max(0.,dist(here,pickup)-gi->cfg.pick_r)/gi->cfg.run_v;
+            if(steps<gi->cfg.recall_pre*.6 && !wall_between(*now.live,p.x,p.y,pickup.x,pickup.y)) {
+                // A short walk with solid footing can recover the weapon without a channel.
+                bool clear=true;
+                for(int k=1;k<=int(std::ceil(steps));++k)
+                    if(!ground(here+(pickup-here).unit()*(k*gi->cfg.run_v),tick+k)) clear=false;
+                if(clear) unsafeRecall=true;
+            }
+        }
+        // An empty command also continues an existing channel in the referee.
+        if(p.st!=S_RECALL || !unsafeRecall) choices.push_back({});
         for(int i=0;i<16;++i) {
             V dir=compass[i];
             choices.push_back({dir,{},A_NONE});
@@ -842,7 +907,7 @@ struct Bot {
             next.step(pair);
             choices.push_back({{},xy(next.d[them])-here,A_MELEE});
         }
-        if(o.my_dart().st==D_GROUND || p.st==S_RECALL) choices.push_back({{},{},A_RECALL});
+        if(canRecall && !unsafeRecall) choices.push_back({{},{},A_RECALL});
         double best=-1e30;
         Candidate chosen;
         auto consider=[&](Candidate c) {
@@ -871,10 +936,21 @@ struct Bot {
                 if(target && gap<8500 && now.d[them].st==D_HAND &&
                    dist(landing,xy(now.p[them]))<gap && now.p[them].st!=S_STUN) val-=(profile==1 ? 0 : (profile==5 ? 90:620));
             }
-            if(c.type==A_MELEE) val-=20;
+            if(c.type==A_MELEE) {
+                val-=20;
+                if(keepBlade && !dart_flying(now.d[them].st) && now.d[us].st==D_HAND &&
+                   gap>gi->cfg.slash_reach && std::min({a,b,d})<100) val-=150;
+            }
             if(c.type==A_THROW && earliestArmed<6 && gap>4200 && now.p[them].st==S_FREE)
                 val-=std::min(250.,(gap-4200)*.12);
             if(c.type==A_THROW) {
+                // Keeping the blade leaves both a parry and a slash available.
+                // Demand stronger evidence for a throw against an opponent who can counter immediately.
+                bool counterReady=earliestArmed<=3 && now.p[them].st!=S_STUN;
+                if(reserveBlade && counterReady && now.can_see(them,us)) {
+                    double confidence=std::min({a,b,d});
+                    val-=160+std::max(0.,230.-confidence)*.48;
+                }
                 val-=(profile==1 || profile==5) ? 22:100;
                 if(p.st==S_FREE && target && now.p[them].st==S_STUN) val+=110;
                 if(profile==3 && gap>3300) val-=350;
@@ -883,7 +959,7 @@ struct Bot {
                 if(now.d[them].st==D_HAND && now.p[them].st==S_FREE)
                     val-=std::max(0.,gap-3100.)*.12;
             }
-            if(c.type==A_RECALL) val+=p.st==S_RECALL ? 55:5;
+            if(c.type==A_RECALL) val+=p.st==S_RECALL ? 15:0;
             if(val>best) {best=val; chosen=c;}
         };
         for(const Candidate& c:choices) consider(c);
@@ -907,6 +983,8 @@ struct Bot {
             consider({walk,xy(worlds[2].p[them])-here,A_THROW});
         }
         Action a=command(chosen.walk,chosen.type,chosen.aim);
+        if(p.st==S_RECALL && (a.mx || a.my || (a.act!=A_NONE && a.act!=A_RECALL)))
+            retryRecallAt=tick+int(gi->cfg.delay)+3;
         past[tick%64].action=a;
         return a;
     }

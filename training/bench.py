@@ -60,6 +60,7 @@ def main():
     parser.add_argument("--profile",type=int,choices=range(6))
     parser.add_argument("--samples",type=pathlib.Path)
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument('--recall-metrics', action='store_true')
     args = parser.parse_args()
     BUILD.mkdir(parents=True, exist_ok=True)
     objs = [adapter(args.player, "ours",args.profile,args.opening), adapter(args.opponent, "other"),
@@ -78,12 +79,17 @@ def main():
         env=os.environ.copy()
         if args.samples:
             env["ARENA_SAMPLES"]=str((args.samples/f"{map_id}-{seed}-{seat}.dat").resolve())
-        winner, ticks, our_cause, opp_cause = map(int, subprocess.check_output(cmd, cwd=KIT, env=env, timeout=60).split())
-        return (map_id, seed, seat, winner, ticks, our_cause, opp_cause, .5 if winner<0 else float(winner==seat))
+        if args.recall_metrics:
+            env["ARENA_RECALL_METRICS"]="1"
+        else:
+            env.pop("ARENA_RECALL_METRICS",None)
+        winner, ticks, our_cause, opp_cause, *metrics = map(int, subprocess.check_output(cmd, cwd=KIT, env=env, timeout=60).split())
+        return (map_id, seed, seat, winner, ticks, our_cause, opp_cause, *metrics, .5 if winner<0 else float(winner==seat))
     jobs = [(m, s, side) for s in args.seeds for m in MAPS for side in (0,1)]
     with concurrent.futures.ThreadPoolExecutor(args.workers) as pool, args.output.open("w",newline="") as f:
         writer=csv.writer(f)
-        writer.writerow(["map","seed","seat","winner","steps","cause_self","cause_enemy","score"])
+        metrics = ["recall_starts","recall_completions","death_channel","blocks","throws"] if args.recall_metrics else []
+        writer.writerow(["map","seed","seat","winner","steps","cause_self","cause_enemy",*metrics,"score"])
         score=0
         for row in pool.map(fight,jobs):
             writer.writerow(row)

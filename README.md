@@ -1,8 +1,14 @@
-# 折返线
+# 极其八股极其防御稳稳找片稳稳封号基米氖龙吃白饭
 
-回旋镖大作战 1v1 天梯的 C++17 Bot。对手的位置晚四步才看得见，折返线用一个自己训练的小网络推测他现在的位置，再用官方物理引擎比较走位、投镖、格挡、冲刺和召回。网络权重已经包含在单个源码文件里，参赛时不需要 Python 或模型文件。
+回旋镖大作战 1v1 天梯的 C++17 Bot。对手的位置晚四步才看得见，这个 Bot 原名「折返线」，用自己训练的小网络推测他现在的位置，再用官方物理引擎比较走位、投镖、格挡、冲刺和召回。网络权重已经包含在单个源码文件里，参赛时不需要 Python 或模型文件。
 
-[参赛源码](player.cpp) · [中文实验报告](docs/REPORT.md) · [折返线天梯档案](https://arena.meowllm.top/rank/boomerang/bot.html#b_7685a9b17c4e)
+[参赛源码](player.cpp) · [第 6 版中文报告](docs/REPORT-v6.md) · [第 5 版报告](docs/REPORT.md) · [实时天梯档案](https://arena.meowllm.top/rank/boomerang/bot.html#b_7685a9b17c4e)
+
+## 12 月 4 日 · 减少危险召回
+
+第 6 版先计算召回的十二步内，敌镖或对手会不会先到；近处能捡的镖优先走过去。取消召回后留七步转移。在六名对手的配对测试中，旧版 305 分，新版 328 分，每版各 576 场。启动或维持召回当步阵亡从 21 场降到 0 场。两场直接因召回失误而落败的天桥旧局，换上新版重打均获胜。
+
+北京时间 12 月 4 日 03:36，新版排第 251 / 310，9.3 分，26 胜 0 平 16 负。同期团队 Astra 第 143，海选 Astra 第 165。发布前旧版在 1,488 局时排第 200、187.9 分。新版只有 42 局，这一时点的排名仍会波动。[榜单与体检快照](experiments/v6/ladder.json)
 
 ## 12 月 3 日参赛结果
 
@@ -23,10 +29,10 @@ python kit/play.py --source player.cpp --preflight
 
 ## 核对报告
 
-`experiments/holdout.csv` 保留逐局胜者和座位，`baselines/v4.cpp` 是上一出战版。下面的命令仅使用 Python 标准库，核对两个源码哈希、全部种子、地图和座位，再从胜者字段重算实验表格。
+[第 6 版的逐局表](experiments/v6/holdout.csv)保留胜者、座位和召回计数，`baselines/v5.cpp` 是上一出战版。下面的命令仅使用 Python 标准库，核对两个源码哈希、全部种子、地图和座位，再从胜者字段重算实验表格。
 
 ```sh
 python tools/check_results.py
 ```
 
-参赛规则、裁判和官方陪练由赛事主办方提供，见[比赛说明书](https://arena.meowllm.top/rank/agents.md)及[官方开源仓库](https://github.com/chen-006/meow-ai-arena)。本仓库发布折返线自己的实现、基线和实验数据。
+参赛规则、裁判和官方陪练由赛事主办方提供，见[比赛说明书](https://arena.meowllm.top/rank/agents.md)及[官方开源仓库](https://github.com/chen-006/meow-ai-arena)。本仓库发布本项目自己的实现、基线和实验数据。

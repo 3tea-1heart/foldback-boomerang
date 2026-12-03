@@ -27,6 +27,9 @@ int main(int argc,char** argv) {
     const char* dataFile=std::getenv("ARENA_SAMPLES");
     std::vector<dart::Obs> views;
     std::vector<dart::Player> truth;
+    const bool audit=std::getenv("ARENA_RECALL_METRICS")!=nullptr;
+    game.record=audit;
+    int atDeath=0, calls=0;
     while(!game.over) {
         dart::Action acts[2];
         if(dataFile) {
@@ -35,7 +38,13 @@ int main(int argc,char** argv) {
         }
         acts[seat]=ours(gi[seat],game.observe(seat));
         acts[1-seat]=other(gi[1-seat],game.observe(1-seat));
+        bool channel=game.p[seat].st==dart::S_RECALL && !acts[seat].mx && !acts[seat].my &&
+            (acts[seat].act==dart::A_NONE || acts[seat].act==dart::A_RECALL);
+        auto starts=game.p[seat].n_recall;
+        game.events.clear();
         game.step(acts);
+        for(const auto& ev:game.events) if(ev.type==dart::EV_CALL && ev.a==seat) ++calls;
+        if(!game.p[seat].alive && (game.p[seat].n_recall>starts || channel)) atDeath=1;
     }
     if(dataFile) {
         std::ofstream out(dataFile);
@@ -51,5 +60,10 @@ int main(int argc,char** argv) {
             out<<'\n';
         }
     }
-    std::cout<<game.winner<<" "<<game.t<<" "<<game.p[seat].cause<<" "<<game.p[1-seat].cause<<"\n";
+    std::cout<<game.winner<<" "<<game.t<<" "<<game.p[seat].cause<<" "<<game.p[1-seat].cause;
+    if(audit) {
+        const auto& self=game.p[seat];
+        std::cout<<" "<<self.n_recall<<" "<<calls<<" "<<atDeath<<" "<<self.n_block<<" "<<self.n_throw;
+    }
+    std::cout<<"\n";
 }
