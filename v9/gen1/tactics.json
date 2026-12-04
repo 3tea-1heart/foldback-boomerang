@@ -1,0 +1,12 @@
+{
+  "branch": "tactics",
+  "train_games": 756,
+  "validation_games": 84,
+  "train_rows": 63076,
+  "validation_rows": 7142,
+  "validation_mse": 0.10413023829460144,
+  "zero_mse": 0.1299186646938324,
+  "selected_epoch": 30,
+  "decay_ticks": 24,
+  "width": 32
+}

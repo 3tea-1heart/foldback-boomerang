@@ -1,0 +1,44 @@
+{
+  "ratings": {
+    "tactics": {
+      "twinlakes": 0.012499999999999997,
+      "yinyang": 0.057499999999999996,
+      "stonecircle": 0.095,
+      "skybridge": 0.065,
+      "ruins": 0.1175,
+      "icefloes": 0.065
+    },
+    "earlywin": {
+      "twinlakes": -0.020833333333333332,
+      "yinyang": 0.016666666666666666,
+      "stonecircle": 0.03916666666666667,
+      "skybridge": 0.009166666666666667,
+      "ruins": 0.13666666666666666,
+      "icefloes": 0.06916666666666667
+    },
+    "survive": {
+      "twinlakes": -0.019999999999999997,
+      "yinyang": 0.0025000000000000022,
+      "stonecircle": -0.042499999999999996,
+      "skybridge": 0.07,
+      "ruins": 0.0475,
+      "icefloes": 0.0925
+    },
+    "result": {
+      "twinlakes": 0.09583333333333333,
+      "yinyang": 0.13333333333333333,
+      "stonecircle": 0.08833333333333333,
+      "skybridge": -0.06166666666666667,
+      "ruins": 0.14833333333333332,
+      "icefloes": 0.13333333333333333
+    }
+  },
+  "choices": {
+    "twinlakes": "v8",
+    "yinyang": "result",
+    "stonecircle": "tactics",
+    "skybridge": "survive",
+    "ruins": "v8",
+    "icefloes": "v8"
+  }
+}

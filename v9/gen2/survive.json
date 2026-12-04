@@ -1,0 +1,12 @@
+{
+  "branch": "survive",
+  "train_games": 1476,
+  "validation_games": 228,
+  "train_rows": 170536,
+  "validation_rows": 29744,
+  "validation_mse": 0.3259974718093872,
+  "zero_mse": 0.3528624475002289,
+  "selected_epoch": 6,
+  "decay_ticks": 0,
+  "width": 32
+}

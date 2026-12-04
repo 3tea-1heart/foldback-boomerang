@@ -1,0 +1,12 @@
+{
+  "branch": "league",
+  "train_games": 756,
+  "validation_games": 84,
+  "train_rows": 63076,
+  "validation_rows": 7142,
+  "validation_mse": 0.22239893674850464,
+  "zero_mse": 0.26137253642082214,
+  "selected_epoch": 29,
+  "decay_ticks": 85,
+  "width": 24
+}

@@ -1,0 +1,12 @@
+{
+  "branch": "earlywin",
+  "train_games": 1476,
+  "validation_games": 228,
+  "train_rows": 170536,
+  "validation_rows": 29744,
+  "validation_mse": 0.326088011264801,
+  "zero_mse": 0.3528624475002289,
+  "selected_epoch": 1,
+  "decay_ticks": 0,
+  "width": 32
+}

@@ -1,0 +1,12 @@
+{
+  "branch": "result",
+  "train_games": 1476,
+  "validation_games": 228,
+  "train_rows": 170536,
+  "validation_rows": 29744,
+  "validation_mse": 0.8153190016746521,
+  "zero_mse": 0.8774713277816772,
+  "selected_epoch": 2,
+  "decay_ticks": 0,
+  "width": 32
+}

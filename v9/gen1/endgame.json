@@ -1,0 +1,12 @@
+{
+  "branch": "endgame",
+  "train_games": 756,
+  "validation_games": 84,
+  "train_rows": 63076,
+  "validation_rows": 7142,
+  "validation_mse": 0.3452255427837372,
+  "zero_mse": 0.3973592519760132,
+  "selected_epoch": 25,
+  "decay_ticks": 160,
+  "width": 32
+}
