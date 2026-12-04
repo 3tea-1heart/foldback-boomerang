@@ -7,8 +7,10 @@ import subprocess
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent
 
-def main():
-    work=ROOT/"kit/runs/.v11"
+def main(output=None,feature_header=None):
+    if output is not None:output=output.resolve()
+    work=ROOT/"kit/runs"/(".v12-throw" if feature_header else ".v11")
+    work.mkdir(exist_ok=True,parents=True)
     core=(HERE/"extract.cpp").read_text()
     actions=(ROOT/"v8/collect.cpp").read_text()
     label=actions[actions.index("                const dart::Player& me"):actions.index("                ++count;")]
@@ -24,9 +26,13 @@ def main():
 """+label+"\n            }\n"+core[core.index("            game.step",start):]
     start=core.index("    if(!confirmed)")
     core=core[:start]+"    return (!confirmed || !out) ? 7 : 0;\n}\n"
+    if feature_header:
+        core=core.replace('#include "features.hpp"','#include <bits/stdc++.h>\n'+feature_header)
+        core=core.replace("if(tick%2==0)", "if(pair[seat].act==dart::A_THROW && o.my_dart().st==dart::D_HAND && (o.me().st==dart::S_FREE || o.me().st==dart::S_RECALL))")
+        core=core.replace("v8::ActionLabel L = ", "la.ax=-la.ax; la.ay=-la.ay; v8::ActionLabel L = ")
     (work/"policydata.cpp").write_text(core,encoding="utf8")
-    subprocess.run(["g++","-std=c++17","-O2","-static","-I","kit","-I","v8","kit/runs/.v11/policydata.cpp",
-                    "-o","kit/runs/.v11/policydata.exe"],cwd=ROOT,check=True)
+    subprocess.run(["g++","-std=c++17","-O2","-static","-I","kit","-I","v8",str((work/"policydata.cpp").relative_to(ROOT)),
+                    "-o",str((work/"policydata.exe").relative_to(ROOT))],cwd=ROOT,check=True)
     from sys import path
     path.insert(0,str(HERE))
     from fit import split
@@ -39,7 +45,7 @@ def main():
         end=gzip.decompress(p.read_bytes()).splitlines()[-1].split()
         if int(end[2])>=0:
             meta[mid]=(p,m,int(seed),int(end[2]),"train")
-    dest=HERE/"policy-data";dest.mkdir(exist_ok=True)
+    dest=(output or HERE)/"policy-data";dest.mkdir(exist_ok=True,parents=True)
     def encode(item):
         mid,(p,m,seed,winner,part)=item
         out=dest/(mid+".dat")
@@ -49,6 +55,6 @@ def main():
                            input=gzip.decompress(p.read_bytes()),cwd=ROOT/"kit",check=True)
             tmp.replace(out)
     with concurrent.futures.ThreadPoolExecutor(7) as pool: list(pool.map(encode,meta.items()))
-    (HERE/"policy-partitions.json").write_text(json.dumps({mid:r[-1] for mid,r in meta.items()}))
+    ((output or HERE)/"policy-partitions.json").write_text(json.dumps({mid:r[-1] for mid,r in meta.items()}))
     print("Policy demonstrations",len(meta),flush=True)
 if __name__=="__main__": main()

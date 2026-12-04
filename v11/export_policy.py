@@ -85,7 +85,7 @@ struct Actor {
 };
 }
 '''.replace("DATA","".join(chars))
-    includes='#include "dart.hpp"\n#include <cstring>\n#include <queue>\n#include <cmath>\n#include <algorithm>\n'
+    includes='#include "dart.hpp"\n#include <array>\n#include <cstring>\n#include <queue>\n#include <cmath>\n#include <algorithm>\n'
     standalone=includes+header+body+'\nDART_MAIN(actionnet::Actor)\n'
     base=(ROOT/"v9/finals/player.cpp").read_text(encoding="utf8")
     base=base.replace("namespace foldback {",includes+header+body+"\nnamespace foldback {",1)

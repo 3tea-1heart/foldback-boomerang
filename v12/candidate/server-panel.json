@@ -1,0 +1,74 @@
+[
+  {
+    "match": "m_ed42bf28e1a2a391",
+    "opp": "b_cd384c5201d6",
+    "foe_version": "v_1e8ad792e70e",
+    "seed": 1468968867,
+    "map": "twinlakes",
+    "seat": 0,
+    "old": 0.0
+  },
+  {
+    "match": "m_94f779d827c03e3a",
+    "opp": "b_e00a8738bee5",
+    "foe_version": "v_ab781ac3e21f",
+    "seed": 1225748573,
+    "map": "ruins",
+    "seat": 1,
+    "old": 0.5
+  },
+  {
+    "match": "m_957304d019a5de27",
+    "opp": "b_509333f4c857",
+    "foe_version": "v_ad8a9db562f4",
+    "seed": 1427112495,
+    "map": "skybridge",
+    "seat": 0,
+    "old": 0.0
+  },
+  {
+    "match": "m_cc00b537346638f8",
+    "opp": "b_493cc1aa0483",
+    "foe_version": "v_b2c519cdf201",
+    "seed": 652483372,
+    "map": "stonecircle",
+    "seat": 1,
+    "old": 0.0
+  },
+  {
+    "match": "m_533303cb4e8cdee3",
+    "opp": "b_4d4e79c777d1",
+    "foe_version": "v_047f153d9a16",
+    "seed": 745847265,
+    "map": "icefloes",
+    "seat": 0,
+    "old": 1.0
+  },
+  {
+    "match": "m_4966ff8b4b7df0cb",
+    "opp": "b_9a1511a4bb9c",
+    "foe_version": "v_d5ba4aea05af",
+    "seed": 110236506,
+    "map": "yinyang",
+    "seat": 1,
+    "old": 0.0
+  },
+  {
+    "match": "m_cbcfea5109859413",
+    "opp": "b_0a73a6db9408",
+    "foe_version": "v_6b74a43f7cd9",
+    "seed": 257065187,
+    "map": "icefloes",
+    "seat": 0,
+    "old": 0.0
+  },
+  {
+    "match": "m_6011709e65f58dfa",
+    "opp": "b_91a93c087700",
+    "foe_version": "v_c911f0d0c86e",
+    "seed": 1182317545,
+    "map": "ruins",
+    "seat": 1,
+    "old": 1.0
+  }
+]
