@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "local_check": {
+    "step_cpu_ms": 10,
+    "online_step_cpu_ms": 10,
+    "same_step_limit_as_online": true,
+    "memory_stack_checked": false,
+    "online_mem_mb": 512,
+    "online_stack_mb": 64
+  },
+  "fixtures": [
+    {
+      "map_id": "twinlakes",
+      "seed": 11011,
+      "steps": 88,
+      "passed": true,
+      "retired": false,
+      "retire_reason": "",
+      "faults": [],
+      "first_cpu_ms": 35.0214,
+      "max_step_ms": 4.6,
+      "p99_step_ms": 4.6,
+      "replay": "runs\\duel-27j5x_tg\\replay.txt",
+      "stderr_head": ""
+    },
+    {
+      "map_id": "icefloes",
+      "seed": 17171,
+      "steps": 240,
+      "passed": true,
+      "retired": false,
+      "retire_reason": "",
+      "faults": [],
+      "first_cpu_ms": 36.7541,
+      "max_step_ms": 3.8,
+      "p99_step_ms": 3.7,
+      "replay": "runs\\duel-dfzlxp48\\replay.txt",
+      "stderr_head": ""
+    }
+  ]
+}

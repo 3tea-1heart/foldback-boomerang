@@ -1,0 +1,33 @@
+{
+  "state": "active",
+  "version_no": 10,
+  "version_id": "v_bb77e7853430",
+  "source_sha256": "bd92872d45edfb1f41143febc9ad45922ba3d0b9335e1f71a8ca9058bf2420d8",
+  "source_bytes": 222567,
+  "based_on": null,
+  "preflight": {
+    "status": "pass",
+    "first_ms": 14.077,
+    "p50_ms": 1.4,
+    "p99_ms": 2.3,
+    "max_ms": 2.3,
+    "peak_rss_mb": 3.2,
+    "warnings": []
+  },
+  "rating": {
+    "rating": 95.5,
+    "live_rating": 95.5,
+    "se": 212.7,
+    "ci95": [
+      -321.3,
+      512.3
+    ],
+    "games_played": 2,
+    "wins": 1,
+    "draws": 0,
+    "losses": 1
+  },
+  "activated_at": 1796378457,
+  "public_play": true,
+  "wasm_state": "ready"
+}

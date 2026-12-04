@@ -1,0 +1,56 @@
+{
+  "vortex": {
+    "slug": "mattewsx__neon-vortex",
+    "commit": "bc668b11e3f3b56e8c45d9016e6843b691b54bfd",
+    "NOTES.md": "facc25cd31513966a43764db27445fc5568c6d56a80f74d2ae2c8210268f3e9e",
+    "bot.cpp": "ad98206eeea62f588b7370255a6f87e644bf2f1bd37570855daf206d85e1a5ab",
+    "meta.json": "110f7c602198ad93b57eee94ba6dd36fba01b384211d9ea81ddfc9961dcbbfaa"
+  },
+  "undertow": {
+    "slug": "saner123321__undertow",
+    "commit": "bc668b11e3f3b56e8c45d9016e6843b691b54bfd",
+    "NOTES.md": "75eec8507c3f8b5f333ba0e73da55c8a1117c73c72f379202ceb4ebfbf67cb6a",
+    "bot.cpp": "03204042a665c1c27a7ab227d047d32f47d727b8d9a7742c860e02a68244c2fb",
+    "meta.json": "43144599cd9439754c7cfe4d35be824c5f0e6996171f9d99fedca5d228d961d8"
+  },
+  "riptide": {
+    "slug": "zzhou23__riptide",
+    "commit": "bc668b11e3f3b56e8c45d9016e6843b691b54bfd",
+    "NOTES.md": "895937b6eebec4b2260a598e9ccf7850586ff991ba2c4e48a7d94d54e7de4bcf",
+    "bot.cpp": "4053a13ce9e2aec1196868995d923c154184f76afb1a50479529fcf6734d6df4",
+    "meta.json": "804c1f10fdf791702e75aed935a9bf6a8bfc21fb8bd565d7f928cb67cba36898"
+  },
+  "sword": {
+    "slug": "assdbdbdgghyu-alt__sword",
+    "commit": "bc668b11e3f3b56e8c45d9016e6843b691b54bfd",
+    "bot.cpp": "a55b976ab477b0fb4615ad9b3cd44d45b2e47ddb0265adfce4715656c58cbd2a",
+    "meta.json": "b2516278ca96bcbb6c3c60d7fc735444a78747d759f20686fe979f1147e0fadb"
+  },
+  "xiaobai": {
+    "slug": "dreamshome__xiaobai",
+    "commit": "bc668b11e3f3b56e8c45d9016e6843b691b54bfd",
+    "bot.cpp": "8003ac773cf75ce4902c4b608683cc29b770266bf20f401c5d1418892f590c9d",
+    "meta.json": "5af4f4d768a434c77d319b43781fd3b8eee0f3dca0f54aea579d5a63a0ecb702"
+  },
+  "spin": {
+    "slug": "jasonczh4__spin-hunter",
+    "commit": "bc668b11e3f3b56e8c45d9016e6843b691b54bfd",
+    "NOTES.md": "e0734462d2dee3d1838331cd5a225448bee8ae0f641c5b100c2f16ead411a18a",
+    "bot.cpp": "9e83066d867c2475debb2eae03311100c2a68833b2d83aba0ce12f7a06d161fe",
+    "meta.json": "cfc335867ca76bcd846a2fbca9d67fb19a23e12bdb8018936df83dd9fad9231d"
+  },
+  "neonml": {
+    "slug": "luered970904-dev__neon-ml",
+    "commit": "bc668b11e3f3b56e8c45d9016e6843b691b54bfd",
+    "NOTES.md": "0a050955f4fc609574ab141e08853275f29f6b1258e27722e9ae62434caee410",
+    "bot.cpp": "2f9925fb566994f0e2f7fee5cfd088f0f6a6eb487aa401d1b11dc65a13f743bb",
+    "meta.json": "0d2418b77a2e87d59b53f9fecacc67f70a40750520fe0b99a4e8d07578758f88"
+  },
+  "arc": {
+    "slug": "bzteq__return-arc",
+    "commit": "bc668b11e3f3b56e8c45d9016e6843b691b54bfd",
+    "NOTES.md": "1af766fb49c459f9b2914042629a5f6fe70bacbec9f612ea437e914f4ebfa5c5",
+    "bot.cpp": "8d1c25a4944f9c46a3ef67973ee8200ad2258e99d9cd3095070d1f458a544ba0",
+    "meta.json": "b084592c88bfad55781ef88f98b2fd7cb7aec8dbc6c61d5fd4a50f27004777f3"
+  }
+}
