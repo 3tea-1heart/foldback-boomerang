@@ -1,0 +1,46 @@
+{
+ "version_id": "v_8b23d36c0282",
+ "bot_id": "b_7685a9b17c4e",
+ "bot_name": "极其八股极其防御稳稳找片稳稳封号基米氖龙吃白饭",
+ "game_id": "boomerang-1v1",
+ "version_no": 11,
+ "lang": "cpp17",
+ "state": "active",
+ "source_bytes": 254565,
+ "source_sha256": "28f2dc80653aac48c03134214b98755ab832fc00c130121227f0b95fa4e52996",
+ "games_done": 0,
+ "archived_games": 0,
+ "queue_ahead": 0,
+ "eta_sec": null,
+ "eta_kind": null,
+ "based_on": null,
+ "note": "V11: opponent motion and counterfactual action value networks, three-branch league",
+ "compile_diag": null,
+ "preflight": {
+  "status": "pass",
+  "first_ms": 11.599,
+  "p50_ms": 1.5,
+  "p99_ms": 1.8,
+  "max_ms": 1.8,
+  "peak_rss_mb": 2.5,
+  "warnings": []
+ },
+ "rating": {
+  "rating": 0.0,
+  "live_rating": 0.0,
+  "se": 400.0,
+  "ci95": [
+   -784.0,
+   784.0
+  ],
+  "games_played": 0,
+  "wins": 0,
+  "draws": 0,
+  "losses": 0
+ },
+ "recent_matches": [],
+ "created_at": 1796396589,
+ "activated_at": 1796396590,
+ "public_play": true,
+ "wasm_state": "queued"
+}

@@ -1,0 +1,22 @@
+{
+  "games": 672,
+  "rows": 33522,
+  "informative": 23802,
+  "trials": 634859,
+  "league_games": 432,
+  "balanced": {
+    "epoch": 42,
+    "test_rows": 1012,
+    "mean_advantage": 0.0948437824845314
+  },
+  "pressure": {
+    "epoch": 33,
+    "test_rows": 1012,
+    "mean_advantage": 0.08462624251842499
+  },
+  "survive": {
+    "epoch": 21,
+    "test_rows": 1012,
+    "mean_advantage": 0.12389390170574188
+  }
+}

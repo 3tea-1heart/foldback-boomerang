@@ -1,0 +1,26 @@
+{
+  "astral": {
+    "slug": "yvesooi09__astra-solo",
+    "commit": "bc668b11e3f3b56e8c45d9016e6843b691b54bfd",
+    "blob": "116682d27203dd1633f3804476033b14f55d782c",
+    "sha256": "5565aac39aac656b32096bd48b6b279ca3907471bbc48692184fdfa749e3430c"
+  },
+  "hunyuan": {
+    "slug": "rustsnowsu__hunyuan-boomerang",
+    "commit": "bc668b11e3f3b56e8c45d9016e6843b691b54bfd",
+    "blob": "3f838cca4c72dc6beb0eed636cb947bf16c5255e",
+    "sha256": "132fbc82e80bec2b2ace0142128161a61e35a368a3fc71c2980f0a0d137673a4"
+  },
+  "glm": {
+    "slug": "yunxiu0621__glm-boomerang",
+    "commit": "bc668b11e3f3b56e8c45d9016e6843b691b54bfd",
+    "blob": "4e676c7fec5097b17f73f5e01ce8db77df1be461",
+    "sha256": "cd5f1f92658971ce1b88c3c5fc3c856af27aa2a560ac4b22e700b657b3bc3f7b"
+  },
+  "neon": {
+    "slug": "lushangyi99-boop__neon-boomerang",
+    "commit": "bc668b11e3f3b56e8c45d9016e6843b691b54bfd",
+    "blob": "f6dc047227bccf70789d19101f333909508ca873",
+    "sha256": "c95e4f7544c4c2fd941e8f4437d48e90ea9025e0271ddd174ffae2a1badf8d16"
+  }
+}

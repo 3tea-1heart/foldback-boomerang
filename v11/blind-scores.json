@@ -1,0 +1,92 @@
+{
+  "frozen": {
+    "v9": {
+      "points": 322.5,
+      "n": 576,
+      "delta_points": -11.0,
+      "delta_pp": -1.91,
+      "paired_ci_pp": [
+        -7.12,
+        3.3
+      ]
+    },
+    "v10": {
+      "points": 322.5,
+      "n": 576,
+      "delta_points": -24.5,
+      "delta_pp": -4.25,
+      "paired_ci_pp": [
+        -9.72,
+        0.87
+      ]
+    },
+    "opponents": {
+      "astral": 35.0,
+      "glm": 80.0,
+      "hunyuan": 86.5,
+      "neon": 54.5,
+      "omni3": 23.0,
+      "opus": 43.5
+    }
+  },
+  "v10": {
+    "v9": {
+      "points": 347.0,
+      "n": 576,
+      "delta_points": 13.5,
+      "delta_pp": 2.34,
+      "paired_ci_pp": [
+        -2.0,
+        6.6
+      ]
+    },
+    "v10": {
+      "points": 347.0,
+      "n": 576,
+      "delta_points": 0.0,
+      "delta_pp": 0.0,
+      "paired_ci_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "opponents": {
+      "astral": 25.0,
+      "glm": 76.0,
+      "hunyuan": 89.5,
+      "neon": 67.5,
+      "omni3": 39.0,
+      "opus": 50.0
+    }
+  },
+  "v9": {
+    "v9": {
+      "points": 333.5,
+      "n": 576,
+      "delta_points": 0.0,
+      "delta_pp": 0.0,
+      "paired_ci_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "v10": {
+      "points": 333.5,
+      "n": 576,
+      "delta_points": -13.5,
+      "delta_pp": -2.34,
+      "paired_ci_pp": [
+        -6.6,
+        2.0
+      ]
+    },
+    "opponents": {
+      "astral": 22.0,
+      "glm": 86.0,
+      "hunyuan": 89.0,
+      "neon": 63.5,
+      "omni3": 31.0,
+      "opus": 42.0
+    }
+  }
+}

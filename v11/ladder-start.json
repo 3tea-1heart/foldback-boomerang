@@ -1,0 +1,61 @@
+{
+  "rank": 200,
+  "rating": {
+    "rating": 260.1,
+    "se": 8.0,
+    "ci95": [
+      244.4,
+      275.7
+    ],
+    "games_played": 2476,
+    "wins": 1259,
+    "draws": 26,
+    "losses": 1191,
+    "p99_step_ms": 2.8,
+    "max_step_ms": 4.2
+  },
+  "versions": [
+    {
+      "version_id": "v_bb77e7853430",
+      "version_no": 10,
+      "lang": "cpp17",
+      "state": "active",
+      "source_bytes": null,
+      "games_played": 2488,
+      "archived_games": 0,
+      "rating": 260.1,
+      "se": 8.0,
+      "note": "",
+      "created_at": 1796378446,
+      "activated_at": 1796378457
+    },
+    {
+      "version_id": "v_20695fbf36ae",
+      "version_no": 9,
+      "lang": "cpp17",
+      "state": "superseded",
+      "source_bytes": null,
+      "games_played": 3306,
+      "archived_games": 0,
+      "rating": 271.7,
+      "se": 7.4,
+      "note": "",
+      "created_at": 1796350219,
+      "activated_at": 1796350227
+    },
+    {
+      "version_id": "v_d48fe303279b",
+      "version_no": 8,
+      "lang": "cpp17",
+      "state": "superseded",
+      "source_bytes": null,
+      "games_played": 3182,
+      "archived_games": 0,
+      "rating": 271.2,
+      "se": 7.5,
+      "note": "",
+      "created_at": 1796335775,
+      "activated_at": 1796335783
+    }
+  ]
+}

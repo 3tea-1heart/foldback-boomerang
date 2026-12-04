@@ -1,0 +1,302 @@
+{
+  "balanced": {
+    "v9": {
+      "points": 109.0,
+      "n": 288,
+      "delta_points": -1.5,
+      "delta_pp": -0.52,
+      "paired_ci_pp": [
+        -7.64,
+        6.77
+      ]
+    },
+    "v10": {
+      "points": 109.0,
+      "n": 288,
+      "delta_points": -12.0,
+      "delta_pp": -4.17,
+      "paired_ci_pp": [
+        -12.33,
+        4.34
+      ]
+    },
+    "opponents": {
+      "apex": 14.0,
+      "hyperion": 16.0,
+      "riptide": 16.0,
+      "sword": 19.5,
+      "v10": 22.5,
+      "v9": 21.0
+    }
+  },
+  "direct": {
+    "v9": {
+      "points": 0.0,
+      "n": 288,
+      "delta_points": -110.5,
+      "delta_pp": -38.37,
+      "paired_ci_pp": [
+        -43.4,
+        -33.16
+      ]
+    },
+    "v10": {
+      "points": 0.0,
+      "n": 288,
+      "delta_points": -121.0,
+      "delta_pp": -42.01,
+      "paired_ci_pp": [
+        -48.96,
+        -35.07
+      ]
+    },
+    "opponents": {
+      "apex": 0.0,
+      "hyperion": 0.0,
+      "riptide": 0.0,
+      "sword": 0.0,
+      "v10": 0.0,
+      "v9": 0.0
+    }
+  },
+  "hybrid": {
+    "v9": {
+      "points": 113.5,
+      "n": 288,
+      "delta_points": 3.0,
+      "delta_pp": 1.04,
+      "paired_ci_pp": [
+        -6.77,
+        9.03
+      ]
+    },
+    "v10": {
+      "points": 113.5,
+      "n": 288,
+      "delta_points": -7.5,
+      "delta_pp": -2.6,
+      "paired_ci_pp": [
+        -10.25,
+        5.03
+      ]
+    },
+    "opponents": {
+      "apex": 6.0,
+      "hyperion": 15.5,
+      "riptide": 19.0,
+      "sword": 28.5,
+      "v10": 21.5,
+      "v9": 23.0
+    }
+  },
+  "pressure": {
+    "v9": {
+      "points": 114.5,
+      "n": 288,
+      "delta_points": 4.0,
+      "delta_pp": 1.39,
+      "paired_ci_pp": [
+        -5.73,
+        8.68
+      ]
+    },
+    "v10": {
+      "points": 114.5,
+      "n": 288,
+      "delta_points": -6.5,
+      "delta_pp": -2.26,
+      "paired_ci_pp": [
+        -11.11,
+        7.12
+      ]
+    },
+    "opponents": {
+      "apex": 14.0,
+      "hyperion": 14.0,
+      "riptide": 23.0,
+      "sword": 22.5,
+      "v10": 18.0,
+      "v9": 23.0
+    }
+  },
+  "second-balanced": {
+    "v9": {
+      "points": 116.5,
+      "n": 288,
+      "delta_points": 6.0,
+      "delta_pp": 2.08,
+      "paired_ci_pp": [
+        -6.08,
+        10.94
+      ]
+    },
+    "v10": {
+      "points": 116.5,
+      "n": 288,
+      "delta_points": -4.5,
+      "delta_pp": -1.56,
+      "paired_ci_pp": [
+        -10.76,
+        8.16
+      ]
+    },
+    "opponents": {
+      "apex": 10.0,
+      "hyperion": 20.0,
+      "riptide": 15.5,
+      "sword": 29.5,
+      "v10": 18.0,
+      "v9": 23.5
+    }
+  },
+  "second-pressure": {
+    "v9": {
+      "points": 124.5,
+      "n": 288,
+      "delta_points": 14.0,
+      "delta_pp": 4.86,
+      "paired_ci_pp": [
+        -1.91,
+        11.81
+      ]
+    },
+    "v10": {
+      "points": 124.5,
+      "n": 288,
+      "delta_points": 3.5,
+      "delta_pp": 1.22,
+      "paired_ci_pp": [
+        -7.64,
+        9.9
+      ]
+    },
+    "opponents": {
+      "apex": 19.0,
+      "hyperion": 14.0,
+      "riptide": 14.0,
+      "sword": 29.0,
+      "v10": 22.5,
+      "v9": 26.0
+    }
+  },
+  "second-survive": {
+    "v9": {
+      "points": 127.5,
+      "n": 288,
+      "delta_points": 17.0,
+      "delta_pp": 5.9,
+      "paired_ci_pp": [
+        -4.17,
+        17.01
+      ]
+    },
+    "v10": {
+      "points": 127.5,
+      "n": 288,
+      "delta_points": 6.5,
+      "delta_pp": 2.26,
+      "paired_ci_pp": [
+        -8.16,
+        13.54
+      ]
+    },
+    "opponents": {
+      "apex": 20.0,
+      "hyperion": 20.5,
+      "riptide": 16.0,
+      "sword": 28.5,
+      "v10": 25.0,
+      "v9": 17.5
+    }
+  },
+  "survive": {
+    "v9": {
+      "points": 112.5,
+      "n": 288,
+      "delta_points": 2.0,
+      "delta_pp": 0.69,
+      "paired_ci_pp": [
+        -7.64,
+        8.68
+      ]
+    },
+    "v10": {
+      "points": 112.5,
+      "n": 288,
+      "delta_points": -8.5,
+      "delta_pp": -2.95,
+      "paired_ci_pp": [
+        -11.28,
+        5.56
+      ]
+    },
+    "opponents": {
+      "apex": 18.0,
+      "hyperion": 20.0,
+      "riptide": 15.5,
+      "sword": 25.5,
+      "v10": 13.5,
+      "v9": 20.0
+    }
+  },
+  "v10": {
+    "v9": {
+      "points": 121.0,
+      "n": 288,
+      "delta_points": 10.5,
+      "delta_pp": 3.65,
+      "paired_ci_pp": [
+        -3.3,
+        10.42
+      ]
+    },
+    "v10": {
+      "points": 121.0,
+      "n": 288,
+      "delta_points": 0.0,
+      "delta_pp": 0.0,
+      "paired_ci_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "opponents": {
+      "apex": 12.0,
+      "hyperion": 19.0,
+      "riptide": 15.0,
+      "sword": 23.0,
+      "v10": 24.0,
+      "v9": 28.0
+    }
+  },
+  "v9": {
+    "v9": {
+      "points": 110.5,
+      "n": 288,
+      "delta_points": 0.0,
+      "delta_pp": 0.0,
+      "paired_ci_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "v10": {
+      "points": 110.5,
+      "n": 288,
+      "delta_points": -10.5,
+      "delta_pp": -3.65,
+      "paired_ci_pp": [
+        -10.42,
+        3.3
+      ]
+    },
+    "opponents": {
+      "apex": 16.0,
+      "hyperion": 18.0,
+      "riptide": 15.0,
+      "sword": 19.5,
+      "v10": 17.5,
+      "v9": 24.5
+    }
+  }
+}
