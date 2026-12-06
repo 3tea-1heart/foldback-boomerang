@@ -1,32 +1,47 @@
 # 折返线 · Boomerang 1v1 参赛机器人
 
-折返线是 [Meow AI Arena](https://github.com/chen-006/meow-ai-arena) 回旋镖 1v1 的 C++17 参赛程序。它根据有延迟的观测选择走位和出招。你可以把它放回官方裁判重打一局，也能沿着版本记录，看看从手写规则换成神经网络加搜索后，哪些改动有用。
+折返线是 [Meow AI Arena](https://github.com/chen-006/meow-ai-arena) 回旋镖 1v1 的 C++17 参赛程序。它在有观测延迟的游戏里决定走位与出招。你可以用官方裁判复看一场，也可以沿着版本记录了解：哪些手写规则仍有用，哪些地方值得用小型神经网络预测，哪些成绩换一组对手就不再占优。
 
 [官方选手档案与实时排名](https://arena.meowllm.top/rank/boomerang/bot.html#b_7685a9b17c4e) · [V11 发布源码](v11/frozen/player.cpp) · [训练报告和逐局数据](v11/README.md)
 
-## 在本地看一场
+## 第一次在本地看一场
 
-安装 Python 和支持 C++17 的 GCC，将[官方选手包](https://arena.meowllm.top/api/rank/games/boomerang-1v1/kit.zip)解压至仓库根目录的 `kit/`。确认 `kit/play.py`、`kit/dart.hpp` 和 PATH 中的 `g++` 可用，无需先训练网络。
+1. 安装 Python 和支持 C++17 的 GCC，确保终端能找到 `g++`。
+2. 从主办方下载[官方选手包](https://arena.meowllm.top/api/rank/games/boomerang-1v1/kit.zip)，解压到仓库根目录的 `kit/`，确认 `kit/play.py`、`kit/dart.hpp` 存在。不要把 ZIP 的外层目录额外套在 `kit/` 下。
+3. 从仓库根目录运行以下命令。先做编译／体检，再用官方陪练在天桥地图重打一局；无需训练网络或下载权重。
 
 ```sh
 python kit/play.py --source v11/frozen/player.cpp --preflight
 python kit/play.py --source v11/frozen/player.cpp --vs strong --map skybridge --seed 2401
 ```
 
-脚本报告胜负、故障和回放路径，用 `kit/viewer.html` 打开回放。上面的命令使用固定版本的归档源码；当前根目录的 `player.cpp` 也是这一版。
+裁判脚本输出胜负、故障和回放路径，用 `kit/viewer.html` 打开回放。若要与报告对照，固定参赛源码、地图、种子、对手版本和座位。当前根目录 `player.cpp` 与 V11 发布归档是同一份源码；复现实验以版本目录为准。
 
-## 它怎样出招？
+## 架构：从延迟观测到动作
 
-先用小型神经网络预测对手在观测延迟期间的位置和动作，再用另一张网络评价候选动作。规则引擎向前推演 12 步后选动作。仓库也保留[不搜索、直接出招的策略网](v11/policy/direct/player.cpp)，便于比较两者的作用。
+1. **理解当前局面。** 程序读取裁判允许看到的延迟位置、速度、飞镖状态和地形。小型预测网用 52 维输入估计对手现在及未来 4、8、12 步的位置修正，还估计投掷、近战和冲刺的概率；随着新观测到达再修正。
+2. **提出和比较候选。** 从官方 Astra 改编的路线规划器提供走位建议。规则引擎对候选动作最多向前推演 12 步，再结合局面打分选择；V11 使用避险分支。部署是 C++ 单文件，运行时不依赖 Python、PyTorch 或外部模型服务。
+3. **训练另走一条管线。** 先重演正式回放并编码可见特征，训练对手预测，再用本地陪练与正式回放里的同局面替代动作训练战术打分。替代动作实验中对手沿用录下的指令，不能假定真实对手也会照旧行动，所以仍需通过实战和独立陪练检验。
+4. **保留纯策略网络作对照。** [不经搜索的策略网](v11/policy/direct/player.cpp)直接输出动作，不是正式提交版。它在开发集得 0/288；加入裁判落坑检查后 15/288，把它的动作交给 V9 搜索作候选则 113.5/288。这是同一开发集对照，不是天梯成绩。
 
-## 迭代与成绩
+## 找源码、训练入口或证据
 
-| 版本 | 这一版尝试了什么 |
+| 路径 | 用途 |
 | --- | --- |
-| V5–V6 | 估计遮挡和移动风险，减少危险召回。见 [V6 逐局表](experiments/v6/holdout.csv)和[排名快照](experiments/v6/ladder.json)。 |
-| V7–V8 | 结合官方 Astra 路线搜索与自训预测，加入分地图的参数和规则护栏。见 [V7](docs/REPORT-v7.md)与 [V8](v8/REPORT-for-chatgpt.md)。 |
-| [V9](v9/README.md) | 三张地图引入局面价值网；一组 672 场与 V8 打平，另一组 432 场领先。 |
-| [V10](v10/README.md) | 尝试在三种对手反应下比较动作；开发对照领先 V9，独立对照落后。 |
-| [V11](v11/README.md) · `v_8b23d36c0282` | 从 V9 起训，用 432 场本地联赛和 240 场正式回放。官网 16 场配对重打中，旧版合计 7/16，V11 得 12/16；对另六位对手的本地对照仍落后 V9 和 V10。 |
+| [`v11/frozen/player.cpp`](v11/frozen/player.cpp) | 已发布的固定 C++17 实现；对照官网版本 `v_8b23d36c0282`。 |
+| [`v11/collect.py`](v11/collect.py)、[`encode.py`](v11/encode.py)、[`fit.py`](v11/fit.py)、[`league.py`](v11/league.py)、[`fit_tactical.py`](v11/fit_tactical.py) | 从回放到对手预测、陪练与战术打分的入口。 |
+| [`v11/policy_data.py`](v11/policy_data.py)、[`train_policy.py`](v11/train_policy.py)、[`export_policy.py`](v11/export_policy.py) | 纯策略对照的样本、训练与导出。准备 Python、NumPy 和官方 kit 后，可用 `python v11/export_policy.py` 从[保存的权重](v11/policy/weights.npz)重新导出对照版本；重新训练另需 PyTorch。 |
+| [`v11/pool.json`](v11/pool.json)、[`v11/games.zip`](v11/games.zip) | 固定陪练版本与逐局对照材料。重建训练还需要旧版陪练与 V8 历史样本；平台会清理旧回放，重新采集不等于重建同一批数据。 |
+| [`tools/check_results.py`](tools/check_results.py) | 用 Python 标准库校验 V5/V6 的源码指纹、地图、种子、座位和计分。运行 `python tools/check_results.py` 默认检查 V6；加 `--release v5` 检查 V5。 |
 
-官网重打、本地对照和实时天梯是不同口径；重打进步不代表天梯稳定超过旧版。[竞赛规则](https://arena.meowllm.top/rank/agents.md)、裁判和官方陪练来自主办方；沿用的 Astra 代码保留 MIT 署名。
+## 从规则到神经网络：几个关键版本
+
+| 版本 | 改动和当时的对照 |
+| --- | --- |
+| V5–V6 | 先改善遮挡判断，再减少危险召回。V6 与旧版各打 576 场，得分从 305 到 328；在开始或维持召回那一步出局的记录从 21 场降至 0。见 [V6 逐局表](experiments/v6/holdout.csv)与[排名快照](experiments/v6/ladder.json)。 |
+| [V7](docs/REPORT-v7.md)–[V8](v8/REPORT-for-chatgpt.md) | 结合官方 Astra 路线搜索与自训预测，加入分地图参数和规则护栏。V8 与 V7 的本地 48 场换边对照得 26 分；当时试训的纯策略版未上线。 |
+| [V9](v9/README.md) · `v_20695fbf36ae` | 在阴阳、石阵、天桥加入独立的局面评价网。冻结后的 672 场，V8 与 V9 都得 336；另一批 432 场为 V9 174.5、V8 162。 |
+| [V10](v10/README.md) · `v_bb77e7853430` | 用三种对手反应复查候选动作。192 场开发对照 V10 91、V9 81；独立 648 场 V10 358.5、V9 369。 |
+| [V11](v11/README.md) · `v_8b23d36c0282` | 从 V9 起训，用 432 场本地联赛和 240 场正式回放。官网指定 16 场配对重打，旧版合计 7/16，V11 得 12/16（12 胜 4 负，0 故障）；冻结后另六名对手、每版 576 场，V9 333.5、V10 347、V11 322.5。 |
+
+本地统计按胜 1、平 0.5、负 0 计分。官网配对重打、冻结后的本地对照和实时天梯是不同证据，不能拿一次重打概括长期排名。主办方提供[规则、裁判和官方陪练](https://arena.meowllm.top/rank/agents.md)，沿用的 Astra 代码在参赛源码中保留 MIT 署名。
