@@ -1,0 +1,32 @@
+{
+  "antigravity": {
+    "source": "community/boomerang/will-ming__neon-antigravity-75m/bot.cpp",
+    "sha256": "3dc8e23146b5ea76308687fda2c940826a6e28e9fce93a68ca40a3d66ddd4017",
+    "commit": "89e10b51899eed0836ebea72b15adf5cac3c4df0"
+  },
+  "neonweb": {
+    "source": "community/boomerang/will-ming__neon-web-75m/bot.cpp",
+    "sha256": "41d487d5dd6f7e369fb186d0129ee33d3ab0f99087ffe13c4b25bf523d22beb4",
+    "commit": "89e10b51899eed0836ebea72b15adf5cac3c4df0"
+  },
+  "rlmlp": {
+    "source": "community/boomerang/xu-pixel__rl-boomerang-mlp/bot.cpp",
+    "sha256": "f4c3208bbcb71ef7c6d2166acb18dac51fbfe73ab7bb5a31a49ffe3d1fda0474",
+    "commit": "89e10b51899eed0836ebea72b15adf5cac3c4df0"
+  },
+  "paw": {
+    "source": "community/boomerang/lenaislkatshin__neon-paw/bot.cpp",
+    "sha256": "27f5ec15934eb309268c27db52524e6518f537f4109e8f09332698a578e7262d",
+    "commit": "89e10b51899eed0836ebea72b15adf5cac3c4df0"
+  },
+  "return2": {
+    "source": "community/boomerang/naihe0__return-arc/bot.cpp",
+    "sha256": "54b57550ac06e4eddd77273f62751cb0f808dedff3e8ddea741852082708f492",
+    "commit": "89e10b51899eed0836ebea72b15adf5cac3c4df0"
+  },
+  "sol56": {
+    "source": "community/boomerang/k4cvf7w682-svg__gpt-5-6-sol/bot.cpp",
+    "sha256": "84fe447ea9584fbd8e2a2135b403f14cf97e6b828f9247eb4ade3e69e9d5b122",
+    "commit": "89e10b51899eed0836ebea72b15adf5cac3c4df0"
+  }
+}
