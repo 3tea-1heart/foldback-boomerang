@@ -1,0 +1,18 @@
+{
+  "winner": "v14_sft_weights",
+  "blind": {
+    "v14_sft_weights": 90.5,
+    "v14_ppo2_u0040_balanced": 83.5,
+    "v14_ppo2_u0120_balanced": 75.5,
+    "v14_ppo2_u0200_balanced": 60.5,
+    "v14_ppo2_u0300_balanced": 60.0,
+    "v14_ppo2_u0400_balanced": 46.5
+  },
+  "blind_games": 216,
+  "seeds": [
+    139011,
+    139012,
+    139013
+  ],
+  "sha256": "6458e774fb53805a25d92125126c8128d26aa898e9ff898e68fa15648fa246d0"
+}
