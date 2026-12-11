@@ -72,13 +72,15 @@ def export(weights, dest, style=-1, masked=True):
     assert r == nrows
 
     blob = bytearray()
+    # Interleaved order matching actor.hpp's read order:
+    #   layer i -> core (i1) + scale (f4) + bias (f4) + gamma (f4) + beta (f4)
     for key in ("l1", "l2"):
         q, s = quantize_rows(p[f"{key}.core"])
         blob.extend(q.tobytes()); blob.extend(s.tobytes())
         blob.extend(p[f"{key}.bias"].astype("<f4").tobytes())
-    for key in ("n1", "n2"):
-        blob.extend(p[f"{key}.gamma"].astype("<f4").tobytes())
-        blob.extend(p[f"{key}.beta"].astype("<f4").tobytes())
+        ln = "n1" if key == "l1" else "n2"
+        blob.extend(p[f"{ln}.gamma"].astype("<f4").tobytes())
+        blob.extend(p[f"{ln}.beta"].astype("<f4").tobytes())
     qr, sr = quantize_rows(p["head.row"])
     blob.extend(qr.tobytes()); blob.extend(sr.tobytes())
     blob.extend(p["head.bias"].astype("<f4").tobytes())

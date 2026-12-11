@@ -55,16 +55,14 @@ def readout_tables():
         for k in range(n):
             k2 = (n - k) % n
             if k2 == k:
-                slot_row[lo + k] = slot_flip[lo + k] = 2
-                bias_row[lo + k] = r
+                slot_row[lo + k], slot_flip[lo + k], bias_row[lo + k] = r, 2, r
                 r += 1
             elif k2 > k:
-                slot_row[lo + k] = r; slot_flip[lo + k] = 0; bias_row[lo + k] = r
-                slot_row[lo + k2] = r; slot_flip[lo + k2] = 1; bias_row[lo + k2] = r
+                slot_row[lo + k], slot_flip[lo + k], bias_row[lo + k] = r, 0, r
+                slot_row[lo + k2], slot_flip[lo + k2], bias_row[lo + k2] = r, 1, r
                 r += 1
     for k in OUT_SINGLES:
-        slot_row[k] = slot_flip[k] = 2
-        bias_row[k] = r
+        slot_row[k], slot_flip[k], bias_row[k] = r, 2, r
         r += 1
     return slot_row, slot_flip, bias_row, r
 

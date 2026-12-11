@@ -1,0 +1,13 @@
+{
+  "winner": "v16_sft_weights",
+  "blind": {
+    "v16_sft_weights": 96.5
+  },
+  "blind_games": 216,
+  "seeds": [
+    139011,
+    139012,
+    139013
+  ],
+  "sha256": "3c812a9af44ba7389d9086dfc73917166826899e1246e454fc7f7d75846a7a24"
+}

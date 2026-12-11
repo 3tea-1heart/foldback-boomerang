@@ -40,9 +40,30 @@
 | 体检 | 第 0 步 25ms，常规步 p99 0.6ms，0 故障 |
 | 物理先验 bench | 0/24（预期：物理先验只防守不赢，需 RL）|
 
-## 待验收（SFT 训练中）
+## 结果（盲测 216 局，隔离 BLIND 池）
 
-物理先验 0 分不能证明「扩容不退化」。正在跑 **W=832 SFT 冷启动（30 epoch）**，完成后盲测对比 V14-SFT（704 宽）的 90.5/216，确认扩容有效。
+| 候选 | 盲测分 |
+|---|---:|
+| V14 SFT（704 宽）| 90.5 / 216 |
+| **V16 SFT（832 宽，本版）** | **96.5 / 216** |
+| V11（现役线上）| 124 / 216 |
+
+**扩容有效**：修复 readout bug 后，W=832 比 W=704 盲测 +6 分（+6.6%）。但仍低于 V11，SFT 冷启动本身不能超越现役，需要后续 RL。
+
+## 关键 bug 修复（本版最大价值）
+
+**readout_tables 的 `slot_row` 链式赋值 bug**（从 V15 引入）：
+
+```python
+# 错误（V15/V16 原版）：slot_row 被设为 2（slot_flip 的值），应设为行号 r
+slot_row[lo + k] = slot_flip[lo + k] = 2
+# 正确（V14 原版）：
+slot_row[lo + k], slot_flip[lo + k], bias_row[lo + k] = r, 2, r
+```
+
+影响：对称 bin 和 singles 的 materialize 读 `row[2]` 而非 `row[r]`，权重/bias 错位 → 前向错乱。V15 的「PPO 退化」和「物理先验 0/48」**真正根因是这个 bug，而非之前归因的「对手池=教师本身」**。修复后 V16 export 导出 V14 SFT 权重 bench 21/48（= V14 基线），SFT val loss 从 5.16 降到 4.04。
+
+**教训**：升级代码时改写 `readout_tables`，从三元组赋值误写成链式赋值污染了 `slot_row`。diff 新旧 player.cpp 的 `slot_row` 数组是快速定位法。
 
 ## 文件
 
