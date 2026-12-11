@@ -1,19 +1,28 @@
 {
-  "winner": "v17_adv2_u0008",
-  "sha256": "b630de48833146e9de1715ee3666f22466405c782b817fd34287b6310cd8a8bd",
-  "lineage": "v16 SFT (W=832, blind 96.5) -> anchored PPO vs [rlmlp,sol56,hyperion] u0020 -> PPO vs [omni3,v12,apex] u0008",
-  "unseen_panel": {
-    "astra": 11,
-    "fable": 17,
-    "glm": 28,
-    "sword": 25,
-    "vortex": 20,
-    "antigravity": 22,
-    "games": 216,
-    "score": 123
+  "winner": "v17_team_u0096",
+  "sha256": "8571b0ace643857dd92799c11aeb2ed381f9e37486b1c7ac76f0c0429689e60a",
+  "lineage": "v16 SFT (W=832, 96.5/216) -> anchored PPO vs official team league [astra, fable], 1.18M steps",
+  "team_panel": {
+    "astra": 14,
+    "fable": 14,
+    "games": 72,
+    "score": 28
   },
-  "unseen_panel_rate": 0.5694444444444444,
-  "v11_reference_panel_rate": 0.5555555555555556,
-  "vs_v11_120_games": 0.4,
-  "old_blind_panel": null
+  "general_panel": {
+    "opponents": [
+      "glm",
+      "sword",
+      "vortex",
+      "antigravity",
+      "neonweb",
+      "arc"
+    ],
+    "games": 216,
+    "score": 131
+  },
+  "combined_rate": 0.5520833333333334,
+  "v11_reference_combined_rate": 0.6614583333333334,
+  "previous_submission_combined_rate": 0.4895833333333333,
+  "previous_submission_arena_rating": "167.8 +-24 @826 games (v_de584ba765df)",
+  "rollback": "v_8b23d36c0282 (V11, 255.8 @8474 games)"
 }
