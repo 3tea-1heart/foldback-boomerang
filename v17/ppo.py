@@ -123,6 +123,12 @@ def train(args):
         frac = (update - 1) / max(1, args.updates - 1)
         temp = args.temp_start + (args.temp_end - args.temp_start) * frac
         kl_coef = args.kl_bc * (args.kl_decay ** update)
+        if args.kl_adaptive and report:
+            # Keep the measured KL on a target instead of letting a hand-tuned decay
+            # fail open: P1 showed 0.3*0.995^400 = 0.04 un-anchors the policy by
+            # update 120 and the blind score collapses after that.
+            kl_coef = float(np.clip(report[-1]["kl_coef"] * np.exp(args.kl_rate * (report[-1]["kl_base"] - args.kl_target)),
+                                    args.kl_min, args.kl_max))
         is_warm = update <= args.vwarm
         X = np.empty((H, n, 2, 256), "f")
         M = np.empty((H, n, 2, 38), bool)
@@ -204,15 +210,28 @@ def train(args):
                 value = F.smooth_l1_loss(val.flatten(), target[ids])
                 pos4, act5, hit4 = brain.aux(h)
                 aux = F.smooth_l1_loss(pos4, labels[ids, :2]) + .6 * F.cross_entropy(act5, labels[ids, 2:7].argmax(1))
+                # V17 plan: anchor the move head, the action head AND the direction
+                # head that actually takes effect. Unconstrained direction heads let
+                # the throw/melee/dash angle drift while every other head stays put,
+                # which loses games without showing up in the move/act KL.
                 kl = sum(F.kl_div(logits[:, lo:hi].log_softmax(1), anchor_logits[ids, lo:hi].softmax(1), reduction="batchmean")
                          for lo, hi in ((0, 17), (17, 22)))
+                kl_base = kl
+                head = a[ids, 1]
+                for kind, lo, hi in ((1, 22, 54), (2, 54, 70), (3, 70, 86)):
+                    sel = head == kind
+                    if bool(sel.any()):
+                        kl = kl + args.kl_dir * F.kl_div(logits[sel, lo:hi].log_softmax(1),
+                                                         anchor_logits[ids][sel, lo:hi].softmax(1),
+                                                         reduction="batchmean")
                 obj = (0 if is_warm else policy + .5 * aux - .003 * entropy.mean() + kl_coef * kl) + .55 * value
                 opt.zero_grad(set_to_none=True)
                 obj.backward()
                 nn.utils.clip_grad_norm_(brain.parameters(), .7)
                 opt.step()
         row = dict(update=update, game_steps=n * H * update, wins=int(wins),
-                   kl=round(float(kl.detach()), 4), kl_coef=round(kl_coef, 4),
+                   kl=round(float(kl.detach()), 4), kl_base=round(float(kl_base.detach()), 4),
+                   kl_coef=round(kl_coef, 4),
                    temp=round(temp, 2), seconds=round(time.monotonic() - start, 2))
         report.append(row)
         if update == 1 or update % 4 == 0:
@@ -238,6 +257,12 @@ if __name__ == "__main__":
     p.add_argument("--ext-frac", type=float, default=.65)
     p.add_argument("--kl-bc", type=float, default=.3)
     p.add_argument("--kl-decay", type=float, default=.995)
+    p.add_argument("--kl-dir", type=float, default=.5, help="extra weight on the effective direction head")
+    p.add_argument("--kl-adaptive", action="store_true", help="hold KL near --kl-target instead of decaying")
+    p.add_argument("--kl-target", type=float, default=.06)
+    p.add_argument("--kl-rate", type=float, default=.1)
+    p.add_argument("--kl-min", type=float, default=.02)
+    p.add_argument("--kl-max", type=float, default=4.0)
     p.add_argument("--vwarm", type=int, default=5)
     p.add_argument("--temp-start", type=float, default=.8)
     p.add_argument("--temp-end", type=float, default=.4)

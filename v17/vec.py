@@ -20,9 +20,8 @@ sys.path.insert(0, str(ROOT / "v12"))
 from build import corrected_header  # noqa: E402
 
 # External opponent bots (name -> source path). These are the "real" sparring pool.
-# Kept to 4 strong, stable bots: the official/team `sol` and community `paw` crash
-# the batched referee (native segfault), and a larger set risks memory pressure
-# from per-map terrain caches under OpenMP.
+# V17 P2 tried adding V11 / a 5th bot, but 256-env OpenMP runs deadlock at step 3
+# (per-map terrain caches x threads). Keep the 4 stable bots that P1/P3 verified.
 EXT_BOTS = [
     ("hyperion", ROOT / "downloads/hyperion/bot/player.cpp"),
     ("apex", ROOT / "downloads/apex-boomerang-v5/player.cpp"),
@@ -31,6 +30,14 @@ EXT_BOTS = [
 ]
 
 WORK = ROOT / "kit/runs/.v17"
+
+# Adversarial league override: `V17_EXT_POOL="apex=path,..."` swaps the pool
+# without editing this file. The DLL cache key includes the sources, so runs with
+# different pools coexist. PPO trains against the bots we actually lose to
+# (rlmlp/sol56/return2/undertow) while a separate unseen-family panel grades it.
+_pool = os.environ.get("V17_EXT_POOL")
+if _pool:
+    EXT_BOTS = [(n, ROOT / p) for n, p in (part.split("=", 1) for part in _pool.split(","))]
 
 
 def bot_source(path, tag):

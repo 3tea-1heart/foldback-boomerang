@@ -1,0 +1,19 @@
+{
+  "winner": "v17_adv2_u0008",
+  "sha256": "b630de48833146e9de1715ee3666f22466405c782b817fd34287b6310cd8a8bd",
+  "lineage": "v16 SFT (W=832, blind 96.5) -> anchored PPO vs [rlmlp,sol56,hyperion] u0020 -> PPO vs [omni3,v12,apex] u0008",
+  "unseen_panel": {
+    "astra": 11,
+    "fable": 17,
+    "glm": 28,
+    "sword": 25,
+    "vortex": 20,
+    "antigravity": 22,
+    "games": 216,
+    "score": 123
+  },
+  "unseen_panel_rate": 0.5694444444444444,
+  "v11_reference_panel_rate": 0.5555555555555556,
+  "vs_v11_120_games": 0.4,
+  "old_blind_panel": null
+}
