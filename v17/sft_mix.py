@@ -40,6 +40,10 @@ def source_of(name):
     head = name.split("-")[0]
     if head in TEACHERS:
         return "teacher", TEACHERS.index(head)
+    if head == "astra":
+        return "strong", 0
+    if head == "fable":
+        return "strong", 1
     if head == "v11":
         return "v11", 0
     if head.startswith("dagger"):
@@ -81,7 +85,10 @@ def datasets(seed, device, args):
             continue
         if kind == "teacher" and args.teacher_weight <= 0:
             continue
-        weight = {"teacher": args.teacher_weight, "v11": args.v11_weight, "dagger": args.dagger_weight}[kind]
+        if kind == "strong" and args.strong_weight <= 0:
+            continue
+        weight = {"teacher": args.teacher_weight, "strong": args.strong_weight,
+                  "v11": args.v11_weight, "dagger": args.dagger_weight}[kind]
         with index.open() as f:
             for row in csv.DictReader(f):
                 valid = int(row["seed"]) % 10 == 7
@@ -181,6 +188,7 @@ def train(width, base, args):
               "validation_by_epoch": epochs, "best_epoch": best_epoch,
               "actions": count.tolist(), "device": str(device),
               "v11_weight": args.v11_weight, "dagger_weight": args.dagger_weight,
+              "strong_weight": args.strong_weight,
               "per_source_games": per_source}
     (dst / "fit.json").write_text(json.dumps(result, indent=2))
     print("saved best_epoch", best_epoch, flush=True)
@@ -193,6 +201,7 @@ if __name__ == "__main__":
     p.add_argument("--seed", type=int, default=13053)
     p.add_argument("--cap", type=int, default=160, help="per-game ordinary frame cap")
     p.add_argument("--teacher-weight", type=float, default=1.0)
+    p.add_argument("--strong-weight", type=float, default=0.0, help="astra/fable (official team) source")
     p.add_argument("--v11-weight", type=float, default=1.0)
     p.add_argument("--dagger-weight", type=float, default=1.0)
     p.add_argument("--out", default="sft")
